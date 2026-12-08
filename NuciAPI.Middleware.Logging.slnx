@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="NuciAPI.Middleware.Logging/NuciAPI.Middleware.Logging.csproj" />
   <Project Path="NuciAPI.Middleware.Logging.ArchitectureTests/NuciAPI.Middleware.Logging.ArchitectureTests.csproj" />
+  <Project Path="NuciAPI.Middleware.Logging.IntegrationTests/NuciAPI.Middleware.Logging.IntegrationTests.csproj" />
   <Project Path="NuciAPI.Middleware.Logging.UnitTests/NuciAPI.Middleware.Logging.UnitTests.csproj" />
 </Solution>

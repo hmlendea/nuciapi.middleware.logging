@@ -3,18 +3,18 @@
 ## Test Strategy
 
 - **Framework**: NUnit 3.x with Moq
-- **Project**: `NuciAPI.Middleware.Logging.UnitTests`
-- **Coverage**: Core middleware behaviour (3 tests)
-- **Approach**: Unit tests with mocked `ILogger` and `HttpContext`
+- **Projects**: `NuciAPI.Middleware.Logging.UnitTests`, `NuciAPI.Middleware.Logging.IntegrationTests`
+- **Coverage**: Core middleware behaviour and application-pipeline integration
+- **Approach**: Unit tests with mocked `ILogger` and HTTP integration tests with `TestServer`
 
 ## Test Organisation
 
 ```
 NuciAPI.Middleware.Logging.UnitTests/
 └── RequestLoggingMiddlewareTests.cs
-    ├── Given_SuccessfulRequest_When_InvokeAsync_Then_LogsStartedAndSuccess
-    ├── Given_DownstreamException_When_InvokeAsync_Then_LogsFailureAndRethrows
-    └── Given_NonSuccessfulStatusCode_When_InvokeAsync_Then_LogsFailure
+
+NuciAPI.Middleware.Logging.IntegrationTests/
+└── RequestLoggingMiddlewareIntegrationTests.cs
 ```
 
 ## Test Cases
@@ -128,4 +128,6 @@ dotnet test NuciAPI.Middleware.Logging.UnitTests/NuciAPI.Middleware.Logging.Unit
 
 ## Integration Tests
 
-None — this library has no integration tests. Consumers should test pipeline integration in their applications.
+`NuciAPI.Middleware.Logging.IntegrationTests/RequestLoggingMiddlewareIntegrationTests.cs` exercises the public pipeline extension with ASP.NET Core `TestServer` and a deterministic mocked logger.
+
+Coverage includes successful and non-successful HTTP statuses, response bodies, request metadata and headers, forwarded client IPs, terminal log metadata, and downstream exception propagation.

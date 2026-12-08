@@ -94,6 +94,7 @@ Every change must verify:
 
 ```bash
 dotnet test NuciAPI.Middleware.Logging.UnitTests/
+dotnet test NuciAPI.Middleware.Logging.IntegrationTests/
 ```
 
 Verify:
