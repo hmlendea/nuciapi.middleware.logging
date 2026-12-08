@@ -26,12 +26,18 @@ Every log event includes these standard properties via `MyLogInfoKey`:
 | `Method` | string | Yes | HTTP method |
 | `Path` | string | Yes | Request path |
 | `QueryString` | string | Yes | Raw query string (may be empty) |
+| `Host` | string? | No | Request host header |
+| `Protocol` | string | Yes | Request protocol, for example `HTTP/1.1` |
+| `ContentType` | string? | No | Request content type |
+| `ContentLength` | long? | No | Request content length |
+| `Accept` | string? | No | Request `Accept` header |
+| `UserAgent` | string? | No | Request `User-Agent` header |
 | `IpAddress` | string | Yes | Client IP address |
 | `Hostname` | string | Yes | Hostname(s) for IP |
 | `ClientId` | string? | No | From `X-Client-Id` header |
 | `RequestId` | string? | No | From `X-Request-Id` header |
 | `Timestamp` | string? | No | From `X-Timestamp` header |
-| `HmacToken` | string? | No | From `X-Hmac-Token` header |
+| `HmacToken` | string? | No | From `X-Hmac-Token` header, masked in output |
 | `StatusCode` | int | Terminal events only | HTTP response status |
 | `ElapsedMilliseconds` | long | Terminal events only | Request duration |
 
@@ -61,13 +67,13 @@ This library does not configure sinks.
 
 | Field | Redacted? | Reason |
 |-------|-----------|--------|
-| `HmacToken` | No | Logged as-is (consumer responsibility) |
+| `HmacToken` | Yes | Authentication token, masked by NuciLog because the key is declared sensitive |
 | `ClientId` | No | Identifier, not secret |
 | `RequestId` | No | Correlation ID |
 | `Timestamp` | No | Request timestamp |
 | All others | No | Non-sensitive |
 
-**Note**: This middleware does not perform redaction. Consumers should configure NuciLog/Serilog destructuring policies to mask sensitive fields.
+**Note**: `HmacToken` is declared sensitive through `LogInfoKey.IsSensitive`, so NuciLog masks it in the rendered message. Request bodies and `Authorization` headers are never logged. Consumers should still protect log destinations.
 
 ## Retention
 

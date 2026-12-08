@@ -61,6 +61,8 @@ ASP.NET Core pipeline invokes `RequestLoggingMiddleware.InvokeAsync(context)` fo
 
 A `Started` log event is emitted with:
 - Method, Path, QueryString
+- Host, Protocol, ContentType, ContentLength
+- Accept, UserAgent
 - IpAddress, Hostname
 - ClientId, RequestId, Timestamp, HmacToken (from headers)
 
@@ -88,7 +90,8 @@ After `Next(context)` completes:
 | `context.Request.Method` | Request method for logging |
 | `context.Request.Path` | Request path for logging |
 | `context.Request.QueryString` | Query parameters for logging |
-| `context.Request.Headers` | Correlation headers (ClientId, RequestId, etc.) |
+| `context.Request.Host`, `Protocol`, `ContentType`, `ContentLength` | Request protocol metadata for diagnosing malformed requests |
+| `context.Request.Headers` | Correlation headers (ClientId, RequestId, etc.) and `Accept`/`User-Agent` |
 | `NetworkUtils.GetClientIpAddress` | Client identification |
 | `NetworkUtils.GetHostnames` | Hostname resolution |
 | `context.Response.StatusCode` | Success/failure classification |
