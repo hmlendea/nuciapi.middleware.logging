@@ -24,11 +24,11 @@ dotnet pack NuciAPI.Middleware.Logging/NuciAPI.Middleware.Logging.csproj -c Rele
 
 ### GitHub Actions
 
-No workflow files present in repository. Typical workflow would include:
-1. Build
-2. Test
-3. Pack
-4. Publish to NuGet.org (on tag)
+The `.NET` workflow in `.github/workflows/dotnet.yml` runs on pushes and pull requests targeting `master` and:
+1. Determines the .NET version from the primary project file
+2. Restores dependencies
+3. Builds the solution
+4. Runs all tests
 
 ### Versioning
 
