@@ -87,6 +87,8 @@ None — behaviour fixed at compile time. Consumers configure logging via NuciLo
 ## Tests
 
 `NuciAPI.Middleware.Logging.UnitTests/RequestLoggingMiddlewareTests.cs`:
-- `Given_SuccessfulRequest_When_InvokeAsync_Then_LogsStartedAndSuccess`
-- `Given_DownstreamException_When_InvokeAsync_Then_LogsFailureAndRethrows`
-- `Given_NonSuccessfulStatusCode_When_InvokeAsync_Then_LogsFailure`
+- `GivenASuccessfulRequest_WhenInvokingMiddleware_ThenStartedAndSuccessAreLogged`
+- `GivenADownstreamException_WhenInvokingMiddleware_ThenFailureIsLoggedAndExceptionIsRethrown`
+- `GivenANonSuccessfulStatusCode_WhenInvokingMiddleware_ThenFailureIsLogged`
+
+`NuciAPI.Middleware.Logging.IntegrationTests/RequestLoggingMiddlewareIntegrationTests.cs` exercises the middleware through the public `UseNuciApiRequestLogging()` extension with an ASP.NET Core `TestServer`.

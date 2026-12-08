@@ -17,6 +17,9 @@ nuciapi.middleware.logging/
 ├── NuciAPI.Middleware.Logging.UnitTests/
 │   ├── NuciAPI.Middleware.Logging.UnitTests.csproj
 │   └── RequestLoggingMiddlewareTests.cs
+├── NuciAPI.Middleware.Logging.IntegrationTests/
+│   ├── NuciAPI.Middleware.Logging.IntegrationTests.csproj
+│   └── RequestLoggingMiddlewareIntegrationTests.cs
 └── docs/
     └── (documentation)
 ```
@@ -40,6 +43,13 @@ nuciapi.middleware.logging/
 |------|---------------|
 | `RequestLoggingMiddlewareTests.cs` | Tests for middleware logging behaviour |
 | `NuciAPI.Middleware.Logging.UnitTests.csproj` | Test project definition |
+
+### NuciAPI.Middleware.Logging.IntegrationTests (test project)
+
+| File | Responsibility |
+|------|---------------|
+| `RequestLoggingMiddlewareIntegrationTests.cs` | Application-pipeline integration tests through the public `UseNuciApiRequestLogging()` extension |
+| `NuciAPI.Middleware.Logging.IntegrationTests.csproj` | Integration-test project definition |
 
 ## Build Artifacts
 
