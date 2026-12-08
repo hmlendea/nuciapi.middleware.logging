@@ -22,7 +22,8 @@ InvokeAsync(context)
     ├─► GetClientIpAddress(context) → string ipAddress
     │
     ├─► Build initial LogInfo[]:
-    │       Method, Path, QueryString, IpAddress, Hostname,
+    │       Method, Path, QueryString, Host, Protocol, ContentType,
+    │       ContentLength, Accept, UserAgent, IpAddress, Hostname,
     │       ClientId, RequestId, Timestamp, HmacToken
     │
     ├─► logger.Info(HttpRequest, Started, logInfos)
@@ -48,6 +49,8 @@ InvokeAsync(context)
 | Input | Transformation | Output |
 |-------|---------------|--------|
 | `HttpContext.Request` | Extract method, path, query string | LogInfo fields |
+| `HttpContext.Request` | Extract host, protocol, content type, content length | Host, Protocol, ContentType, ContentLength |
+| `HttpContext.Request.Headers` | Read `Accept` and `User-Agent` headers | Accept, UserAgent |
 | `HttpContext.Request.Headers` | Read NuciAPI headers | ClientId, RequestId, Timestamp, HmacToken |
 | `X-Forwarded-For` / `RemoteIpAddress` | `NetworkUtils.GetClientIpAddress` | IpAddress |
 | `IpAddress` | `NetworkUtils.GetHostnames` | Hostname |

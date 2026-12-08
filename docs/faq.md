@@ -4,7 +4,7 @@
 
 ### What does this middleware log?
 
-Every HTTP request: method, path, query string, client IP, hostname, correlation headers (ClientId, RequestId, Timestamp, HmacToken), response status code, and elapsed time.
+Every HTTP request: method, path, query string, host, protocol, content type, content length, `Accept`, `User-Agent`, client IP, hostname, correlation headers (ClientId, RequestId, Timestamp, HmacToken), response status code, and elapsed time. `HmacToken` is masked.
 
 ### Does it log request/response bodies?
 

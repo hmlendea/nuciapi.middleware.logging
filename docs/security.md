@@ -20,20 +20,14 @@ This middleware is a **logging component** — it does not enforce security poli
 
 | Header | Sensitivity | Recommendation |
 |--------|-------------|----------------|
-| `X-Hmac-Token` | High — authentication token | Configure NuciLog destructuring to mask |
+| `X-Hmac-Token` | High — authentication token | Masked automatically; the key is declared sensitive |
 | `X-Client-Id` | Medium — client identifier | Acceptable to log |
 | `X-Request-Id` | Low — correlation ID | Acceptable to log |
 | `X-Timestamp` | Low — request time | Acceptable to log |
 
-### Redaction Configuration (Consumer Responsibility)
+### Redaction Configuration
 
-```csharp
-// Example: Mask HmacToken in Serilog
-options.Destructure.ByTransforming<LogInfo>(li =>
-    li.Key == MyLogInfoKey.HmacToken
-        ? new LogInfo(li.Key, "***REDACTED***")
-        : li);
-```
+`HmacToken` is declared sensitive through `LogInfoKey.IsSensitive`, so NuciLog masks it in rendered output. Consumers do not need extra destructuring policy for it.
 
 ## Authentication/Authorisation
 

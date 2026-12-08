@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Builder;
@@ -120,6 +122,36 @@ namespace NuciAPI.Middleware.Logging.UnitTests
                 Assert.That(response.StatusCode, Is.EqualTo((System.Net.HttpStatusCode)LastSuccessfulStatusCode));
                 Assert.That(logger.Invocations.Count(x => x.Method.Name == nameof(ILogger.Info)), Is.EqualTo(2));
                 Assert.That(logger.Invocations.Count(x => x.Method.Name == nameof(ILogger.Error)), Is.EqualTo(0));
+            });
+        }
+
+        [Test]
+        public async Task GivenAnMcpRequest_WhenInvokingMiddleware_ThenProtocolMetadataIsLogged()
+        {
+            using HttpRequestMessage request = new(HttpMethod.Post, "/mcp")
+            {
+                Content = new StringContent("{}", Encoding.UTF8, "application/json")
+            };
+            request.Headers.Add("X-Forwarded-For", "203.0.113.50");
+            request.Headers.Accept.ParseAdd("application/json, text/event-stream");
+            request.Headers.UserAgent.ParseAdd("McpTestClient/1.0");
+
+            using HttpResponseMessage response = await client.SendAsync(request);
+            object? detailsArgument = logger.Invocations
+                .First(invocation => invocation.Method.Name == nameof(ILogger.Info))
+                .Arguments[2];
+            IEnumerable<LogInfo> details = (IEnumerable<LogInfo>)detailsArgument!;
+            IEnumerable<string> names = details.Select(detail => detail.Key.Name);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(response.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
+                Assert.That(names, Does.Contain("Accept"));
+                Assert.That(names, Does.Contain("ContentLength"));
+                Assert.That(names, Does.Contain("ContentType"));
+                Assert.That(names, Does.Contain("Host"));
+                Assert.That(names, Does.Contain("Protocol"));
+                Assert.That(names, Does.Contain("UserAgent"));
             });
         }
 
