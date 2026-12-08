@@ -105,7 +105,7 @@ Unit tests cover:
 Run tests with:
 
 ```bash
-dotnet test NuciAPI.Middleware.Logging.sln
+dotnet test NuciAPI.Middleware.Logging.slnx
 ```
 
 ## Development
@@ -113,7 +113,7 @@ dotnet test NuciAPI.Middleware.Logging.sln
 ### Build
 
 ```bash
-dotnet build NuciAPI.Middleware.Logging.sln
+dotnet build NuciAPI.Middleware.Logging.slnx
 ```
 
 ### Test

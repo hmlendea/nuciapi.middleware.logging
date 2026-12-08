@@ -49,7 +49,7 @@ git clone https://github.com/hmlendea/nuciapi.middleware.logging.git
 cd nuciapi.middleware.logging
 
 # Restore dependencies and build
-dotnet build NuciAPI.Middleware.Logging.sln
+dotnet build NuciAPI.Middleware.Logging.slnx
 ```
 
 #### Making Changes
@@ -58,7 +58,7 @@ dotnet build NuciAPI.Middleware.Logging.sln
 2. Create a feature branch: `git checkout -b feature/your-feature-name`
 3. Make your changes.
 4. Run tests: `dotnet test`
-5. Run build to verify: `dotnet build NuciAPI.Middleware.Logging.sln`
+5. Run build to verify: `dotnet build NuciAPI.Middleware.Logging.slnx`
 6. Commit with clear and descriptive messages.
 7. Push to your fork.
 8. Open a Pull Request.
